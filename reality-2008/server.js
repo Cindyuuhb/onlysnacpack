@@ -21,8 +21,9 @@ const wss = new WebSocket.Server({ server });
 
 const PORT = process.env.PORT || 3000;
 const JWT_SECRET = process.env.JWT_SECRET || 'REALITY_2008_SECRET_KEY_CHANGE_IN_PRODUCTION';
-const UPLOAD_DIR = path.join(__dirname, 'uploads');
-
+const UPLOAD_DIR = process.env.RAILWAY_VOLUME_MOUNT_PATH 
+    ? '/app/uploads' 
+    : path.join(__dirname, 'uploads');
 // Ensure upload directories exist
 ['avatars', 'banners', 'posts', 'games', 'stories', 'snackpack'].forEach(d => {
     const dir = path.join(UPLOAD_DIR, d);
@@ -30,8 +31,9 @@ const UPLOAD_DIR = path.join(__dirname, 'uploads');
 });
 
 // ==================== DATABASE ====================
-const db = new Database('reality2008.db');
-
+const db = new Database(process.env.RAILWAY_VOLUME_MOUNT_PATH 
+    ? '/app/reality2008.db' 
+    : 'reality2008.db');
 db.exec(`
 PRAGMA foreign_keys = ON;
 
